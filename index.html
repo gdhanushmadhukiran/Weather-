@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero | Async Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="glass-panel top-bar">
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                <button id="search-btn">Search</button>
+            </div>
+            <div class="actions">
+                <button id="geo-btn" title="Use Current Location">📍</button>
+                <button id="theme-btn">☀️</button>
+            </div>
+        </header>
+
+        <div id="error-toast" class="glass-panel error-toast hidden"></div>
+
+        <section id="dashboard" class="dashboard-grid hidden">
+            <!-- Main Hero Card -->
+            <div class="glass-panel hero-card">
+                <div class="hero-header">
+                    <div>
+                        <h1 id="city-name">--</h1>
+                        <p id="current-date">--</p>
+                    </div>
+                    <span id="weather-icon" class="main-icon">🌤️</span>
+                </div>
+                <div class="hero-temp">
+                    <span id="current-temp">--</span><small>°C</small>
+                </div>
+                <p id="weather-desc" class="condition-text">--</p>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="glass-panel metric-card">
+                <span>Wind Speed</span>
+                <strong id="metric-wind">-- km/h</strong>
+            </div>
+            <div class="glass-panel metric-card">
+                <span>Humidity</span>
+                <strong id="metric-humidity">--%</strong>
+            </div>
+            <div class="glass-panel metric-card">
+                <span>Feels Like</span>
+                <strong id="metric-feels">--°C</strong>
+            </div>
+
+            <!-- 5-Day Forecast -->
+            <div class="glass-panel forecast-section">
+                <h3>5-Day Outlook</h3>
+                <div id="forecast-grid" class="forecast-container"></div>
+            </div>
+        </section>
+
+        <!-- Recent Searches History -->
+        <section class="recent-section">
+            <small>RECENT SEARCHES</small>
+            <div id="recent-chips" class="chips-container"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
